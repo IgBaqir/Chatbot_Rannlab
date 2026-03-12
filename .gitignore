@@ -1,0 +1,13 @@
+echo ".env
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+vector_stores/
+*.egg-info/
+dist/
+build/
+.DS_Store
+venv/
+env/
+*.log" > .gitignore
