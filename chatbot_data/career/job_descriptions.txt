@@ -1,0 +1,168 @@
+RANNLAB SOLUTIONS — OPEN POSITIONS
+=====================================
+Last Updated: March 2026
+
+---
+
+POSITION: Machine Learning Engineer
+Department: AI & Data
+Level: Mid-Level (3-5 years experience)
+Location: Remote / Bangalore / London
+Employment Type: Full-time
+
+About the Role:
+We are looking for a skilled ML Engineer to design, build, and deploy machine learning models that power NexaTech's AI product suite. You will work closely with the Data Science and Product teams to bring AI features from prototype to production.
+
+Responsibilities:
+- Design and implement ML pipelines for NLP, predictive analytics, and anomaly detection
+- Build and maintain RAG (Retrieval-Augmented Generation) systems using LLMs
+- Optimize models for production: latency, cost, and accuracy trade-offs
+- Work with vector databases (Pinecone, FAISS, Weaviate) for semantic search
+- Collaborate with backend engineers to expose models via REST APIs
+- Monitor model performance in production, handle drift and retraining
+- Write clean, well-documented Python code following best practices
+
+Required Skills:
+- Python (proficiency required): numpy, pandas, scikit-learn, PyTorch or TensorFlow
+- Experience with LLMs: OpenAI API, LangChain, HuggingFace Transformers
+- Vector databases: FAISS, Pinecone, or similar
+- ML experiment tracking: MLflow, Weights & Biases
+- REST API development: FastAPI or Flask
+- SQL and experience with data pipelines
+- Git and CI/CD basics
+
+Nice to Have:
+- Experience with computer vision (OpenCV, YOLO)
+- AWS SageMaker or GCP Vertex AI
+- Knowledge of RAG architectures and prompt engineering
+- Published research or open-source contributions
+
+Compensation: $90,000–$130,000/year (USD) | INR equivalent for India-based
+Benefits: Health insurance, 25 days PTO, annual learning budget $2,000, remote work stipend
+
+---
+
+POSITION: Backend Engineer
+Department: Engineering
+Level: Mid-Level (2-4 years experience)
+Location: Remote / Hyderabad / Berlin
+Employment Type: Full-time
+
+About the Role:
+Join our core engineering team to build the APIs and services that power NexaTech's platform serving 2,000+ enterprise clients.
+
+Responsibilities:
+- Design and build RESTful APIs using Python (FastAPI) or Node.js
+- Work with PostgreSQL, Redis, and cloud infrastructure (AWS)
+- Implement authentication, authorization, and security best practices
+- Optimize database queries and improve system performance
+- Participate in code reviews and maintain high code quality standards
+- On-call rotation for production incident response
+
+Required Skills:
+- Python (FastAPI/Django) or Node.js (Express)
+- PostgreSQL and SQL query optimization
+- Redis for caching
+- Docker and containerization
+- AWS services (EC2, S3, RDS, Lambda)
+- Git, code review practices
+- Understanding of REST API design principles
+
+Nice to Have:
+- Kafka or message queue experience
+- Kubernetes
+- GraphQL
+- Experience with high-traffic, multi-tenant SaaS systems
+
+Compensation: $80,000–$110,000/year (USD)
+Benefits: Standard NexaTech benefits package
+
+---
+
+POSITION: Business Development Executive
+Department: Business Development
+Level: Junior–Mid (1-3 years experience)
+Location: Mumbai / Dubai / Remote
+Employment Type: Full-time
+
+About the Role:
+Drive revenue growth by identifying, pursuing, and closing new business opportunities for NexaTech's SaaS products. This is a quota-carrying role targeting mid-market and enterprise clients.
+
+Responsibilities:
+- Prospect and qualify new leads via LinkedIn, cold email, and networking
+- Conduct product demos and discovery calls with C-level and VP-level stakeholders
+- Build and manage a sales pipeline using Salesforce CRM
+- Negotiate contracts and close deals (ACV $20,000–$200,000)
+- Collaborate with Marketing on campaigns and with Solutions Engineers on technical demos
+- Meet or exceed quarterly revenue targets
+- Maintain accurate forecast and pipeline data
+
+Required Skills:
+- 1-3 years B2B SaaS sales experience
+- Track record of meeting or exceeding quota
+- Excellent communication and presentation skills
+- CRM proficiency (Salesforce preferred)
+- Strong understanding of enterprise buying processes
+- Self-motivated and target-driven
+
+Nice to Have:
+- Experience selling to fintech, healthcare, or logistics verticals
+- Knowledge of AI/ML products
+- Multi-language skills (Arabic, Hindi, French)
+
+Compensation: $60,000–$85,000 base + uncapped commission (OTE $100,000–$140,000)
+Benefits: Standard NexaTech benefits + quarterly sales incentives
+
+---
+
+POSITION: Product Manager
+Department: Product
+Level: Senior (5+ years experience)
+Location: Remote / London / Singapore
+Employment Type: Full-time
+
+About the Role:
+Lead the vision and execution of one of NexaTech's core product lines. Work with engineering, design, sales, and customers to define what we build and why.
+
+Responsibilities:
+- Own the product roadmap for NexaFlow or NexaAnalytics
+- Conduct customer interviews and synthesize insights into product requirements
+- Write detailed PRDs and user stories for the engineering team
+- Define and track product KPIs: activation, retention, NPS, feature adoption
+- Prioritize backlog and run sprint planning with engineering
+- Work with Marketing on product positioning and go-to-market strategy
+- Make data-driven decisions using product analytics (Mixpanel, Amplitude)
+
+Required Skills:
+- 5+ years product management in B2B SaaS
+- Strong analytical skills: SQL, product analytics tools
+- Excellent written communication (PRDs, strategy docs)
+- Experience running agile sprints
+- Ability to manage stakeholders and balance competing priorities
+- Deep empathy for customers
+
+Compensation: $110,000–$150,000/year (USD)
+
+---
+
+POSITION: Data Analyst
+Department: AI & Data
+Level: Junior (0-2 years)
+Location: Bangalore / Remote (India)
+Employment Type: Full-time
+
+Responsibilities:
+- Analyze operational and product data to generate business insights
+- Build dashboards in NexaAnalytics and Tableau
+- Write SQL queries to extract and transform data
+- Present findings to non-technical stakeholders
+- Support ML team with data preparation and feature engineering
+
+Required Skills:
+- SQL (proficiency required)
+- Python or R for data analysis
+- Excel / Google Sheets
+- Data visualization (Tableau, Power BI, or similar)
+- Basic statistics knowledge
+
+Compensation: INR 6–10 LPA

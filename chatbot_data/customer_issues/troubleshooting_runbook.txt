@@ -1,0 +1,145 @@
+RANNLAB SUPPORT — TROUBLESHOOTING RUNBOOK
+==========================================
+Version 3.2 | For use by Support Agents and AI Systems
+
+---
+
+SECTION 1: LOGIN & AUTHENTICATION ISSUES
+
+Issue: User cannot log in / "Invalid credentials" error
+Possible Causes: Incorrect password, account not activated, IP blocked, SSO misconfiguration
+Resolution Steps:
+1. Ask user to confirm the email address they are using (common issue: work vs personal email)
+2. Direct user to Reset Password: nexatech.io/reset-password
+3. Check if account is verified (user should have received a verification email on signup)
+4. If SSO user: confirm with their IT admin that SSO is correctly configured and the user is provisioned
+5. If IP blocked: check if user is on a VPN or restricted network. Whitelist IPs in Settings > Security > IP Allowlist
+6. If none of the above works: escalate to backend team with user email and error screenshot
+Error Codes: AUTH-001 (invalid credentials), AUTH-002 (account locked after 5 failed attempts), AUTH-003 (SSO misconfiguration)
+SLA: P2 — 24-hour response for standard users, P1 — 4-hour response for Enterprise
+
+---
+
+Issue: "Your session has expired" — user gets logged out frequently
+Cause: Session token timeout settings
+Resolution:
+1. Ask user which browser and OS they are using
+2. Check if they are using incognito/private mode (cookies are cleared on close)
+3. Admin can extend session timeout: Settings > Security > Session Management > set to 8 hours or 30 days
+4. Ensure browser is not blocking cookies from nexatech.io
+5. If issue persists, clear browser cache and cookies, then re-login
+Error Code: AUTH-005
+
+---
+
+Issue: Two-Factor Authentication (2FA) not working
+Resolution:
+1. Confirm the user's device time is synchronized (TOTP codes are time-based — a clock difference of > 30 seconds causes failure)
+2. If locked out entirely: use recovery codes sent at 2FA setup (stored in email)
+3. If recovery codes are lost: escalate to support@nexatech.io with proof of identity (account email + billing email)
+Error Code: AUTH-007
+
+---
+
+SECTION 2: RANNLABS ISSUES
+
+Issue: Tasks not syncing / showing outdated data
+Resolution:
+1. Ask user to hard refresh the page (Ctrl+Shift+R on Windows, Cmd+Shift+R on Mac)
+2. Check the sync status indicator in top-right corner — if red, there is a connectivity issue
+3. Clear browser cache and re-login
+4. If the issue is on mobile: force-close the app and reopen
+5. Check status.nexatech.io for any ongoing incidents
+6. If data loss is suspected (tasks permanently missing): escalate immediately as P1 with user's account ID and affected project ID
+Error Code: OPS-101
+
+---
+
+Issue: Cannot assign tasks to team members — user not appearing in dropdown
+Resolution:
+1. Confirm the person has been invited and accepted their invitation (check Settings > Team > Members)
+2. Confirm the person has the correct role (Members and above can be assigned tasks; Viewers cannot)
+3. If the person appears in team settings but not in dropdown: log out and log back in to refresh permissions cache
+4. Enterprise: confirm the person is in the correct workspace (multi-workspace setups can cause this)
+Error Code: OPS-203
+
+---
+
+Issue: NexaOps integration with Slack not sending notifications
+Resolution:
+1. Go to Settings > Integrations > Slack > check if integration status is "Connected" (green)
+2. If disconnected: click Reconnect and re-authorize with Slack
+3. Check notification rules: Settings > Notifications > Slack — confirm the correct events are enabled
+4. Verify the Slack bot (NexaTech Bot) is not removed from the channel
+5. If Slack workspace admin has restricted bots: ask their Slack admin to approve NexaTech Bot
+Error Code: INT-301
+
+---
+
+SECTION 3: NEXAANALYTICS ISSUES
+
+Issue: Dashboard not loading / spinning forever
+Resolution:
+1. Check if the issue is on one dashboard or all dashboards
+2. If one dashboard: the data source connection may have expired. Go to Data Sources > re-authenticate
+3. Check query complexity — dashboards with 10+ heavy widgets may time out. Try removing some widgets
+4. Check if data source (e.g., Google Sheets, database) is accessible and not rate-limited
+5. Try opening the dashboard in a different browser
+6. If all dashboards are affected: check status.nexatech.io for incidents
+Error Code: ANA-401
+
+---
+
+Issue: Data in dashboard looks incorrect / doesn't match source
+Resolution:
+1. Check when the data was last refreshed (shown in bottom-right of each widget)
+2. Manually trigger a refresh: click the refresh icon on the widget
+3. If on Starter plan (24hr refresh): the data may be up to 24 hours old — this is expected behavior
+4. Check data source filters — incorrect date range or filter may be causing the mismatch
+5. Compare a specific data point directly in the source system to isolate the discrepancy
+6. If confirmed data pipeline error: escalate as P1 with the specific discrepancy and affected data source
+Error Code: ANA-502
+
+---
+
+SECTION 4: NEXAFLOW ISSUES
+
+Issue: Workflow not triggering
+Resolution:
+1. Confirm the workflow status is Active (toggle in workflow list)
+2. Confirm the trigger conditions are met (e.g., if trigger is "new form submission", test by submitting the form)
+3. Check workflow run history (click workflow > View Runs) for error messages
+4. If webhook trigger: verify the webhook URL is correctly configured in the source system
+5. Check if the workflow has exceeded the monthly run limit (visible in Usage dashboard)
+Error Code: FLW-601
+
+---
+
+Issue: Workflow runs but action fails (e.g., email not sent)
+Resolution:
+1. View run logs: click the failed run > expand the failed step > read the error message
+2. Common causes: expired integration credentials (re-authenticate in Settings > Integrations), invalid email address in action config, missing required field
+3. Test the action in isolation using the Test Step feature
+4. If error message is "Rate limit exceeded": the connected service (e.g., Gmail) has a sending limit — implement a delay step
+Error Code: FLW-702
+
+---
+
+SECTION 5: BILLING ISSUES
+
+Issue: Payment failed / card declined
+Resolution:
+1. Ask user to verify card details: card number, expiry, CVV, billing address ZIP code
+2. Check if the card has international transactions enabled (required for non-US customers)
+3. Try a different payment method
+4. If recurring payment failed: the account enters a 7-day grace period before suspension. Update payment method immediately in Billing settings.
+5. For purchase orders or wire transfer: contact billing@nexatech.io
+
+---
+
+Issue: Charged the wrong amount / unexpected invoice
+Resolution:
+1. Review invoice details in Account > Billing > Invoice History
+2. Check if the plan was recently upgraded or additional seats were added mid-cycle (prorated charge)
+3. Check if add-ons were purchased
+4. If an error is confirmed: issue a refund or credit — escalate to billing@nexatech.io with invoice number

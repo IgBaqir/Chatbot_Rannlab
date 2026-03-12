@@ -1,0 +1,84 @@
+RANNLAB — AI INTERVIEW QUESTION BANK
+======================================
+Used by AI Interview System for Candidate Evaluation
+
+---
+
+MACHINE LEARNING ENGINEER — QUESTION BANK
+
+Technical Questions (Weight: 40%):
+
+Q1 (Easy): What is the difference between supervised and unsupervised learning? Give one real-world example of each.
+Ideal Answer Signals: Supervised = labeled data (e.g., spam detection, image classification). Unsupervised = no labels (e.g., clustering customers by behavior, anomaly detection). Candidate should articulate WHY you'd choose one over the other.
+
+Q2 (Medium): Explain what RAG (Retrieval-Augmented Generation) is and why it's better than fine-tuning for a knowledge base chatbot.
+Ideal Answer Signals: RAG retrieves relevant documents from a vector DB and injects them as context into the LLM prompt. Better than fine-tuning because: cheaper, updatable without retraining, reduces hallucination, keeps proprietary data out of the model weights. Candidate should mention embeddings, vector similarity search, and chunking strategy.
+
+Q3 (Medium): You have a model in production and its accuracy is dropping over time. What is this called and how would you address it?
+Ideal Answer Signals: Model drift / data drift. Address by: monitoring performance metrics, setting up alerts, scheduled retraining pipelines, tracking data distribution changes. Advanced: concept drift vs data drift distinction.
+
+Q4 (Hard): Design a pipeline to build a semantic search system for 1 million product descriptions. Walk me through each step.
+Ideal Answer Signals: 1) Chunk and preprocess text. 2) Generate embeddings using OpenAI/HuggingFace. 3) Store in vector DB (Pinecone/FAISS). 4) At query time: embed the query, do cosine similarity search, return top-k results. 5) Consider: chunking strategy, embedding model choice, re-ranking, caching, latency optimization.
+
+Q5 (Medium): What is the difference between precision and recall? When would you prioritize recall over precision?
+Ideal Answer Signals: Precision = of predicted positives, how many are actually positive. Recall = of actual positives, how many did we catch. Prioritize recall when missing a positive is costly (medical diagnosis, fraud detection). Prioritize precision when false positives are costly (spam filter, content moderation).
+
+Behavioral Questions (Weight: 20%):
+
+B1: Tell me about a machine learning project you built end-to-end. What was the most difficult technical challenge?
+B2: Describe a time when your model performed well in testing but poorly in production. What did you do?
+B3: How do you stay up to date with the fast-moving AI/ML field?
+
+---
+
+BACKEND ENGINEER — QUESTION BANK
+
+Technical Questions:
+
+Q1: What is the difference between SQL and NoSQL databases? When would you use each?
+Ideal Answer Signals: SQL = structured, ACID, relational. NoSQL = flexible schema, scalable, various types (document, key-value, graph). Use SQL for financial data, relational data with complex queries. Use NoSQL for high-volume writes, flexible schemas, caching.
+
+Q2: Explain what happens when you type a URL in the browser and press Enter.
+Ideal Answer Signals: DNS resolution, TCP connection, HTTP request, server processing, response, browser rendering. Senior candidates mention: CDN, load balancer, caching at multiple layers.
+
+Q3: How would you design an API endpoint to handle 10,000 requests per second?
+Ideal Answer Signals: Horizontal scaling, load balancer, caching (Redis), database connection pooling, async processing, rate limiting, CDN for static assets, message queue for heavy tasks.
+
+Q4: What is the difference between authentication and authorization?
+Ideal Answer Signals: Authentication = verifying who you are (login). Authorization = verifying what you can do (permissions). JWT handles both. RBAC for authorization. Strong candidates mention OAuth 2.0 flows.
+
+Q5 (Python specific): What is the Global Interpreter Lock (GIL) in Python and how does it affect concurrent programs?
+Ideal Answer Signals: GIL prevents true multi-threading for CPU-bound tasks. Use multiprocessing for CPU-bound. asyncio/threading still useful for I/O-bound tasks. FastAPI uses async/await to handle high concurrency efficiently.
+
+---
+
+BUSINESS DEVELOPMENT EXECUTIVE — QUESTION BANK
+
+Competency Questions:
+
+Q1: Walk me through how you would prospect and qualify a new enterprise lead from scratch.
+Ideal Answer Signals: Research company (size, tech stack, pain points), identify stakeholders (ICP), outreach via LinkedIn/email, discovery call to qualify (budget, authority, need, timeline = BANT), move to demo.
+
+Q2: You're on a demo call and the prospect says "We already use Salesforce, why do we need NexaTech?" How do you handle this objection?
+Ideal Answer Signals: Don't argue against Salesforce. NexaTech complements CRM — we handle operations/automation BEYOND what CRM does. Ask what pain points they have with current setup. Position as additive, not replacement. Offer to show integration.
+
+Q3: Tell me about the largest deal you've closed. What was your process?
+Evaluate: Deal size, complexity, stakeholders managed, cycle length, how they navigated objections.
+
+Q4: You're 70% to quota with 2 weeks left in the quarter. What do you do?
+Ideal Answer Signals: Prioritize deals closest to close (not largest). Daily follow-ups, offer end-of-quarter incentive if authorized, get next step committed in every call, ask manager for support, focus energy rather than spreading thin.
+
+Q5: How do you build rapport with a C-level executive in the first 5 minutes of a call?
+Evaluate: Research preparation, leading with insight about their business (not product pitch), asking questions that show strategic thinking, listening more than talking.
+
+---
+
+SCORING RUBRIC (Universal)
+
+Score 90-100: Exceptional — exceeds expectations, unprompted depth, real examples, asks smart follow-up questions
+Score 75-89: Strong — meets all criteria, clear understanding, minor gaps
+Score 60-74: Adequate — meets most criteria, some gaps, coachable
+Score 40-59: Below expectations — significant gaps, struggled with core concepts
+Score 0-39: Poor fit — does not meet minimum requirements for role
+
+Threshold for HR escalation: 65/100 composite score

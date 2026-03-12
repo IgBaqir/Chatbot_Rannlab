@@ -1,0 +1,136 @@
+RANNLAB — BUSINESS DEVELOPMENT DEPARTMENT SOP
+================================================
+Department: Business Development
+Applies to: All BD team members (Executives, Managers, Directors)
+Last Updated: February 2026
+
+---
+
+WELCOME TO THE BD TEAM
+
+The Business Development team at NexaTech is responsible for driving new revenue through acquiring new enterprise and mid-market customers. This document covers everything you need to know to operate effectively as a BD team member.
+
+---
+
+CRM SYSTEM: SALESFORCE
+
+NexaTech uses Salesforce as our CRM. All prospect and customer interactions must be logged here.
+
+Getting Access:
+- Salesforce access is provisioned by IT on Day 1. Check your email for login credentials.
+- Login at nexatech.lightning.force.com
+- If you don't have access within 24 hours of joining, contact it-support@nexatech.io
+
+Key Objects to Understand:
+- Lead: An unqualified prospect (someone who showed interest but hasn't been vetted)
+- Contact: A specific person at a company we are tracking
+- Account: A company (prospect or customer)
+- Opportunity: A qualified deal in our pipeline with a potential close date and value
+- Activity: Any interaction — email, call, meeting — logged against a Contact or Opportunity
+
+How to Log a New Prospect:
+1. Go to Leads > New Lead
+2. Fill in: First Name, Last Name, Company, Email, Phone, Lead Source (how you found them)
+3. Set Lead Status: New
+4. Assign to yourself or your team as appropriate
+5. Add a note about why this is a good prospect
+
+How to Convert a Lead to an Opportunity:
+1. Open the Lead record > Click Convert
+2. Create or link to an existing Account and Contact
+3. Create a new Opportunity: enter deal name (format: "Company Name — Product — Quarter"), amount (ACV), close date, stage (Discovery)
+4. Click Convert
+
+Opportunity Stages:
+1. Discovery (0%): Initial conversation, understanding needs
+2. Demo Scheduled (20%): Product demo booked
+3. Demo Done / Evaluation (40%): Prospect evaluating NexaTech
+4. Proposal Sent (60%): Formal proposal or pricing shared
+5. Negotiation (80%): Commercial terms being finalized
+6. Closed Won (100%): Deal signed
+7. Closed Lost (0%): Deal lost — always fill in the Loss Reason field
+
+Rule: Every opportunity must have a Next Step and a Next Activity Date. Opportunities without these are flagged in the weekly pipeline review.
+
+---
+
+SALES PROCESS
+
+Step 1 — Prospecting
+Target ICP (Ideal Customer Profile): Mid-market and Enterprise companies, 100–5,000 employees, industries: fintech, healthcare, logistics, retail. Decision makers: COO, CTO, VP Operations, Head of Digital Transformation.
+
+Prospecting Channels:
+- LinkedIn Sales Navigator: primary outbound tool (ask your manager for your LinkedIn SN seat)
+- Cold email via Outreach.io (access via IT)
+- Referrals from existing customers — highest conversion rate, always prioritize
+- Inbound leads from Marketing — assigned via Salesforce lead queue
+- Industry events and conferences — log all contacts within 24 hours of event
+
+Cold Email Sequence (managed in Outreach.io):
+Email 1 (Day 0): Personalized opener + 1 relevant pain point + clear CTA (15-minute call)
+Email 2 (Day 3): Different angle — share a relevant case study
+Email 3 (Day 7): Add value — share an insight or article relevant to their industry
+Email 4 (Day 14): Breakup email — "If now isn't the right time, happy to reconnect in [X months]"
+Phone call: Attempt on Day 5 and Day 12
+
+Step 2 — Discovery Call
+Goal: Understand their pain points, current solutions, budget, timeline, and decision-making process.
+Key discovery questions to always ask:
+- "Walk me through how your team currently handles [relevant process]?"
+- "What's the biggest challenge with your current approach?"
+- "If you could solve that problem, what would success look like in 6 months?"
+- "Who else would be involved in evaluating a solution like this?"
+- "What's your timeline for making a decision?"
+- "Do you have a budget allocated for this?"
+
+Step 3 — Product Demo
+Demos are run by the BD Executive with optional Solutions Engineer support for technical prospects.
+Personalize every demo — show the features most relevant to their specific pain points (from discovery).
+End the demo with: "Based on what we've discussed, which of these features would have the biggest impact for your team?"
+
+Step 4 — Proposal
+Proposals are generated from the proposal template in Google Drive (link in BD team shared folder).
+Pricing must be aligned with the standard pricing sheet. Any discount above 20% requires VP of Sales approval.
+Proposal turnaround: within 24 hours of request.
+
+Step 5 — Negotiation & Close
+Common objections and responses are in the Objection Handling Guide (see below).
+End-of-quarter discounts can be offered (up to 10% additional) with VP Sales approval.
+Contract is sent via DocuSign. Legal review required for contracts above $100,000 ACV.
+
+---
+
+KEY TOOLS & LOGINS
+
+Salesforce CRM: nexatech.lightning.force.com
+Outreach.io (email sequencing): outreach.io (SSO login)
+LinkedIn Sales Navigator: linkedin.com/sales (SSO login)
+Google Drive (BD shared folder): Internal link in team Slack channel #bd-team
+Proposal templates: Google Drive > BD > Proposals
+Pricing sheet: Google Drive > BD > Pricing (always use the latest version — check the date)
+Competitive battlecards: Google Drive > BD > Competitive Intelligence
+
+---
+
+OBJECTION HANDLING
+
+Objection: "We're already using [competitor] / we're happy with what we have."
+Response: "That's great you have something in place. Many of our customers came from [competitor] and found NexaTech solved [specific pain point they don't address well]. Would it make sense to do a quick comparison just to validate your current choice is still the best fit?"
+
+Objection: "It's too expensive."
+Response: "I understand — budget matters. Can I ask what 'too expensive' means for you — is it the total cost, or the per-user price? Many customers find the ROI offsets the cost in 3-6 months. Would it help if I put together a simple ROI model for your specific situation?"
+
+Objection: "We're not ready to make a change right now."
+Response: "Totally understand. Many of our customers started conversations 6 months before they were ready to buy — so they weren't caught scrambling when the time came. Can we at least keep in touch so you're informed when you are ready?"
+
+Objection: "We need to get IT/Legal/Finance involved and that takes time."
+Response: "Of course — that's completely normal for a decision of this size. Who are the key people we need to bring in? I'd love to help you build the internal business case so when they review it, they have everything they need to say yes quickly."
+
+---
+
+TEAM MEETINGS & CADENCE
+
+Weekly Pipeline Review: Every Monday 10 AM IST — all BD team members. Bring your Salesforce pipeline up to date before this meeting.
+Monthly BD All-Hands: First Thursday of each month, 3 PM IST.
+1:1 with Manager: Weekly, scheduled by your manager.
+Quarterly Business Review (QBR): End of each quarter — present your quarterly results and next quarter plan.

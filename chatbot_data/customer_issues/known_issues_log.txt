@@ -1,0 +1,84 @@
+RANNLAB — KNOWN ISSUES & STATUS LOG
+======================================
+Last Updated: March 2026
+Active Incidents: 0
+
+---
+
+KNOWN ISSUE #1
+ID: KI-2024-089
+Status: RESOLVED (Fixed in v4.2.1 — February 2026)
+Affected Product: NexaAnalytics
+Summary: Google Sheets data source showing "Authorization Failed" for workspaces using Google Workspace accounts with strict OAuth policies.
+Workaround (pre-fix): Re-authorize the Google Sheets connection while logged into Google as a Super Admin, then delegate access to individual users.
+Fix Applied: Updated OAuth scope to use offline access token. Customers should re-authenticate their Google Sheets connection once to apply the fix.
+
+---
+
+KNOWN ISSUE #2
+ID: KI-2025-012
+Status: IN PROGRESS (ETA: April 2026)
+Affected Product: NexaFlow
+Summary: Workflows with more than 15 sequential steps experience a 3-5 second delay in execution. Does not affect accuracy, only speed.
+Affected Plans: All plans
+Workaround: Split long workflows into two smaller workflows connected via a webhook trigger.
+Engineering Notes: Root cause identified as sequential step processing in the execution engine. Moving to parallel execution architecture. Fix in progress.
+
+---
+
+KNOWN ISSUE #3
+ID: KI-2025-031
+Status: RESOLVED (Fixed in v4.3.0 — March 2026)
+Affected Product: NexaOps
+Summary: Mobile app (iOS 17.x) crashes when opening Gantt chart view with more than 200 tasks.
+Fix Applied: Updated Gantt chart rendering engine for iOS. Users should update the app to v4.3.0 or later from the App Store.
+
+---
+
+KNOWN ISSUE #4
+ID: KI-2025-044
+Status: MONITORING
+Affected Product: All Products
+Summary: Some users in the Middle East (UAE, Saudi Arabia) experiencing higher than normal latency (> 5 seconds) due to routing issues with our AWS eu-west-1 region.
+Workaround: Enterprise customers can request their account to be migrated to the AWS me-south-1 (Bahrain) region. Contact support.
+Note: We are evaluating adding a dedicated Middle East region endpoint in H2 2026.
+
+---
+
+KNOWN ISSUE #5
+ID: KI-2025-056
+Status: RESOLVED (Fixed March 2026)
+Affected Product: NexaAnalytics
+Summary: Scheduled email reports were not being sent for dashboards using custom date ranges (e.g., "Last 90 days").
+Workaround (pre-fix): Use predefined date ranges (Last 30 days, This Quarter) for scheduled reports.
+Fix Applied: Resolved in v4.3.1.
+
+---
+
+PAST MAJOR INCIDENTS (last 12 months)
+
+Incident: Database Failover — June 2025
+Duration: 47 minutes (2:14 AM – 3:01 AM UTC)
+Impact: All products inaccessible. No data loss.
+Root Cause: Primary database server reached storage capacity, triggering an unexpected failover. The standby server took longer than expected to promote due to a configuration drift.
+Resolution: Added automated storage alerts at 70% threshold. Improved failover runbook. Added automated configuration drift detection.
+Post-Incident Report: Available at status.nexatech.io/incidents/INC-2025-06-14
+
+Incident: NexaFlow Execution Delay — October 2025
+Duration: 3 hours
+Impact: All NexaFlow workflows delayed by 15-60 minutes. No data loss.
+Root Cause: Surge in workflow executions from a large enterprise customer's misconfigured recurring trigger (running every second instead of every hour). This consumed all available execution queue capacity.
+Resolution: Implemented per-customer execution rate limits. Added anomaly detection on queue depth.
+
+---
+
+DEPRECATION NOTICES
+
+Deprecated: Legacy API v1 (deprecated December 2025)
+End of Life: June 2026
+Migration: All API v1 customers should migrate to API v3. Migration guide: docs.nexatech.io/api/migration-v1-to-v3
+Impact: After June 2026, API v1 endpoints will return 410 Gone responses.
+
+Deprecated: NexaOps Classic (the original desktop-only version)
+End of Life: September 2026
+Migration: All Classic users will be automatically migrated to the current cloud version. No action required. Data migration is handled by NexaTech.

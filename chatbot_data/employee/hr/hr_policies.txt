@@ -1,0 +1,128 @@
+RANNLAB SOLUTIONS — HR POLICIES & EMPLOYEE HANDBOOK
+======================================================
+Version 5.1 | Effective January 2026
+Applies to: All Full-Time Employees
+
+---
+
+LEAVE POLICY
+
+Annual Leave (Paid Time Off):
+- All employees receive 25 days of paid annual leave per calendar year
+- Leave accrues monthly at 2.08 days/month from the start date
+- Maximum carryover: 10 days into the next calendar year. Remaining unused leave is forfeited.
+- To apply for leave: submit a request via the HR portal (hr.nexatech.io) at least 5 business days in advance
+- Approval required from direct manager. Automatic approval if no response within 48 hours.
+- During notice period: leave cannot be taken unless approved by HR
+
+Sick Leave:
+- 12 days paid sick leave per year
+- First 3 days: self-certification (no doctor's note required)
+- 4+ consecutive days: doctor's certificate required, submitted to hr@nexatech.io within 5 days
+- Unused sick leave does not carry over and is not encashable
+
+Public Holidays:
+- Employees observe the public holidays of their country of employment
+- India: 14 public holidays per year (list updated annually on HR portal)
+- UK: 8 bank holidays
+- Additional optional holidays: employees can choose 2 additional days from the regional optional holiday list
+
+Maternity/Paternity Leave:
+- Primary caregiver: 26 weeks fully paid
+- Secondary caregiver: 4 weeks fully paid
+- Adoption leave: same as maternity/paternity leave applies
+- Notify HR at least 8 weeks before the expected leave start date
+
+Bereavement Leave:
+- Immediate family (spouse, child, parent, sibling): 5 days paid
+- Extended family (grandparents, in-laws): 3 days paid
+- Close friend: 1 day paid (manager discretion)
+
+---
+
+EXPENSE POLICY
+
+Who can claim expenses: All employees for business-related expenses
+Submission deadline: Within 30 days of incurring the expense. Late claims may be rejected.
+Submission process: Submit via Expensify (linked from hr.nexatech.io). Upload receipt. Attach to appropriate project/cost center.
+Approval: Manager approval required. Finance team reviews all claims above INR 10,000 / $150.
+
+Approved Expense Categories & Limits:
+- Business travel (flights, trains): Economy class for < 6-hour flights. Business class for 6+ hours. Approval required in advance.
+- Accommodation: Up to $150/night (or INR 8,000) without pre-approval. Higher amounts need manager + finance sign-off.
+- Client meals: Up to $75 per person per meal. Must include client name and business purpose.
+- Team meals: Up to $50 per person. Must have manager approval.
+- Home office setup (one-time, new employees): Up to $500 / INR 25,000. Submit within 90 days of joining.
+- Learning & development (books, courses, conferences): Up to $2,000/year. Requires manager approval. Must be relevant to role.
+- Software subscriptions for work: Must be pre-approved by IT. Do NOT expense personal software.
+
+Not Reimbursable: Personal entertainment, alcohol (unless part of client meal with approval), traffic fines, personal travel extensions, gifts above $25 per person.
+
+Reimbursement Timeline: 7-10 business days after approval. Payments via bank transfer to account on file.
+
+---
+
+PERFORMANCE REVIEW PROCESS
+
+Review Cycles:
+- Annual Review: January each year (for the preceding calendar year)
+- Mid-Year Check-in: July (informal, documented but not used for compensation decisions)
+- 30/60/90 Day Reviews: For all new hires within first 3 months
+
+Annual Review Process:
+1. Self-Assessment: Employee completes self-assessment form in the HR portal by December 15
+2. Manager Assessment: Manager completes review by December 31
+3. Calibration: Team leads and HR calibrate ratings across teams (January 1-15)
+4. 1:1 Conversation: Manager shares final review with employee by January 31
+5. Compensation Adjustment: Effective February 1 based on review outcome
+
+Rating Scale:
+5 — Exceptional: Significantly exceeded expectations, made outsized impact
+4 — Exceeds Expectations: Consistently above targets, strong contributor
+3 — Meets Expectations: Fully delivered on responsibilities and targets
+2 — Needs Improvement: Partially met expectations, improvement plan required
+1 — Below Expectations: Did not meet expectations, PIP (Performance Improvement Plan) initiated
+
+---
+
+COMPENSATION & BENEFITS
+
+Salary Reviews: Annual, tied to performance review. Average increment: 8-12% for "Meets" and above.
+Bonus: Annual performance bonus paid in March. Eligibility: employed for at least 6 months as of Dec 31.
+Bonus structure: 0-5% of annual salary for Rating 3, 5-10% for Rating 4, 10-20% for Rating 5.
+
+Benefits (India):
+- Health Insurance: INR 5 lakh family floater (employee + spouse + 2 children)
+- Term Life Insurance: 3x annual CTC
+- Internet allowance: INR 1,500/month (remote employees)
+- Meal allowance: INR 2,200/month
+- Provident Fund: As per statutory requirement
+- Gratuity: As per Payment of Gratuity Act
+
+Benefits (UK/Europe):
+- Private Health Insurance (BUPA): Employee + 1 dependent
+- Pension: 5% employer contribution
+- Cycle to Work Scheme
+- Annual learning budget: £1,500
+
+---
+
+WORK FROM HOME POLICY
+
+Eligible employees: All employees in approved remote or hybrid roles
+Core hours: 10 AM – 4 PM in the employee's local time zone (must be reachable)
+Equipment: NexaTech provides a laptop. Other equipment can be expensed (see Home Office expense limit)
+Internet: Employee is responsible for reliable internet connection (min 25 Mbps recommended). INR 1,500/month allowance provided.
+In-person attendance: Hybrid employees must be in office 2 days/week minimum. Remote employees attend quarterly team meetups (travel covered by NexaTech).
+
+---
+
+GRIEVANCE PROCEDURE
+
+Step 1: Informal resolution — raise concern with your direct manager
+Step 2: If unresolved: submit formal grievance via hr@nexatech.io
+Step 3: HR investigation — conducted within 10 business days
+Step 4: Outcome communicated in writing
+Step 5: Appeal — if unsatisfied, escalate to Chief People Officer within 5 days of outcome
+
+Anti-Harassment Policy: NexaTech has zero tolerance for harassment, discrimination, or bullying. All reports are confidential. Retaliation against a person who raises a grievance is a disciplinary offense. Anonymous reporting: ethics@nexatech.io

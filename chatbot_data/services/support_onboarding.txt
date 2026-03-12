@@ -1,0 +1,81 @@
+RANNLAB SOLUTIONS — SUPPORT & ONBOARDING GUIDE
+================================================
+
+SUPPORT CHANNELS
+----------------
+
+1. AI Chatbot (24/7): Available at support.nexatech.io — handles common queries instantly
+2. Help Center: docs.nexatech.io — 500+ articles, video tutorials, and how-to guides
+3. Email Support: support@nexatech.io — Response SLA depends on plan (see Pricing Guide)
+4. Live Chat: Available in-app Monday–Friday, 9am–6pm IST / 9am–6pm EST
+5. Phone Support: Enterprise customers only — +1-800-NEXTECH
+6. Community Forum: community.nexatech.io — peer support, feature requests, best practices
+7. Dedicated Slack Channel: Enterprise customers get a private Slack channel with their account team
+
+---
+
+ONBOARDING PROCESS
+
+Step 1 — Account Setup (Day 0)
+After signing up, you will receive a welcome email with:
+- Your account credentials
+- Link to the onboarding checklist
+- Access to the NexaTech Academy (video course library)
+- Calendar link to book your free onboarding call (Growth and Enterprise plans)
+
+Step 2 — Onboarding Call (Week 1)
+Growth customers receive a 1-hour onboarding call with a Customer Success Specialist.
+Enterprise customers receive a 3-hour onboarding workshop with a dedicated Solutions Engineer.
+Topics covered: account configuration, user setup, first integration, team permissions.
+
+Step 3 — Data Migration (if applicable)
+If migrating from another platform, NexaTech provides:
+- CSV/Excel import templates
+- API migration scripts (Enterprise)
+- Assisted migration support for datasets above 1 million records
+
+Step 4 — Go-Live Readiness Check
+Before go-live, your Customer Success Manager will review:
+- User roles and permissions configured correctly
+- At least one integration connected and tested
+- Admin trained on key workflows
+- Backup and data export tested
+
+Step 5 — 30-Day Check-in
+Your CSM will contact you 30 days after go-live to review adoption metrics and address any issues.
+
+---
+
+COMMON ONBOARDING TASKS
+
+How to invite team members:
+Go to Settings > Team > Invite Members. Enter email addresses and assign roles (Admin, Manager, Member, Viewer). Invitees receive an email with a setup link. Bulk invite is available via CSV upload.
+
+How to connect your first integration:
+Go to Settings > Integrations > Browse Integrations. Select your tool, click Connect, and follow the OAuth flow. Most integrations connect in under 2 minutes.
+
+How to create your first dashboard in NexaAnalytics:
+Click + New Dashboard from the home screen. Choose a template or start blank. Add widgets by clicking Add Widget, select your data source, choose your chart type, and configure filters. Save and share with your team.
+
+How to build your first workflow in NexaFlow:
+Click + New Workflow. Give it a name. Set a Trigger (e.g., "New form submission"). Add Actions (e.g., "Send email", "Create task in NexaOps"). Test the workflow using the built-in Test Runner. Activate when ready.
+
+---
+
+ESCALATION PATH FOR SUPPORT ISSUES
+
+Level 1: AI Chatbot / Help Center self-service
+Level 2: Email / Live Chat with Support Agent
+Level 3: Senior Support Engineer (complex technical issues)
+Level 4: Backend Engineering Team (bugs, infrastructure issues)
+Level 5: Account Manager + Engineering Lead (Enterprise critical issues)
+
+Escalation is automatic based on ticket priority. You can also manually escalate by replying to your support email with "ESCALATE" in the subject line.
+
+---
+
+STATUS PAGE
+-----------
+Real-time system status and incident updates: status.nexatech.io
+Subscribe to status updates via email or SMS to receive automatic incident notifications.
+Historical uptime reports are published monthly on the status page.

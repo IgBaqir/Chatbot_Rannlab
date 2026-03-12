@@ -1,0 +1,140 @@
+RANNLAB — ENGINEERING TEAM SOP
+================================
+Department: Engineering
+Last Updated: March 2026
+
+---
+
+DEVELOPMENT WORKFLOW
+
+Branch Strategy (Git Flow):
+- main: Production-ready code only. Direct pushes forbidden.
+- develop: Integration branch. All feature branches merge here first.
+- feature/[ticket-id]-[short-description]: e.g., feature/NXT-1234-add-oauth-login
+- hotfix/[ticket-id]-[description]: For production bugs — branches off main, merges to both main and develop
+- release/[version]: Created from develop when preparing a release
+
+Commit Message Convention:
+Format: [TYPE]: [Short description] ([ticket-id])
+Types: feat (new feature), fix (bug fix), docs (documentation), refactor, test, chore
+Example: "feat: Add JWT refresh token endpoint (NXT-1234)"
+
+Pull Request Process:
+1. Create PR from feature branch to develop
+2. Fill in PR template (description, testing steps, screenshots for UI changes)
+3. At least 2 approvals required before merge
+4. All CI/CD checks must pass (linting, unit tests, integration tests)
+5. Squash merge preferred (keeps develop history clean)
+6. Delete branch after merge
+
+Code Review Standards:
+- Reviewers should respond within 24 hours (48 hours acceptable, never more)
+- Focus on: logic correctness, security vulnerabilities, performance, test coverage, code readability
+- Be constructive — comment on the code, not the person
+- Use "nit:" prefix for minor style suggestions (non-blocking)
+- Use "blocker:" prefix for issues that must be addressed before merge
+
+---
+
+JIRA USAGE
+
+Board: jira.nexatech.io
+All engineering work is tracked in Jira. No ticket = no work.
+
+Ticket Types:
+- Story: New feature or capability (estimated in story points: 1, 2, 3, 5, 8, 13)
+- Bug: Something broken. Must include: steps to reproduce, expected vs actual behavior, environment (prod/staging), severity
+- Task: Non-feature work (infrastructure, documentation, research)
+- Spike: Time-boxed research/investigation task
+
+Workflow States:
+Backlog → To Do → In Progress → Code Review → QA Testing → Done
+
+Daily Standup Rules:
+- Async standup in Slack #eng-standup by 10 AM IST every weekday
+- Format: "Yesterday: [what you did] | Today: [what you're doing] | Blockers: [any blockers]"
+- If you have a blocker, ping your tech lead directly after posting
+
+Sprint Planning:
+- 2-week sprints starting Monday
+- Sprint planning session: Last Thursday of each sprint, 2-4 PM IST
+- Capacity planning: account for PTO, meetings (assume 6-7 productive hours/day)
+
+---
+
+DEPLOYMENT PROCESS
+
+Environments:
+- local: Developer's local machine
+- dev: Shared development environment (auto-deployed on merge to develop)
+- staging: Pre-production (deployed every Wednesday from develop)
+- production: Live environment (deployed every Thursday 6 PM IST, or via hotfix process)
+
+Deployment Checklist (before deploying to production):
+- [ ] All tickets in the release are in "Done" state in Jira
+- [ ] Release notes written and shared with Product team
+- [ ] Database migration scripts tested on staging
+- [ ] Rollback plan documented
+- [ ] On-call engineer confirmed and notified
+- [ ] Monitoring dashboards reviewed (no elevated error rates on staging)
+- [ ] Customer-facing changes communicated to Customer Success team
+
+Rollback Procedure:
+1. Immediately notify #eng-incidents Slack channel
+2. Revert to previous Docker image: kubectl rollout undo deployment/[service-name]
+3. Verify rollback successful (check health endpoint)
+4. Notify on-call engineer and Engineering Manager
+5. Post incident report within 24 hours
+
+---
+
+INCIDENT RESPONSE
+
+Severity Levels:
+- SEV-1: Complete outage. All engineers drop everything. Incident commander appointed immediately.
+- SEV-2: Major feature broken for all users. Team lead + on-call engineer respond within 30 min.
+- SEV-3: Minor feature broken or performance degraded. On-call engineer responds within 4 hours.
+- SEV-4: Cosmetic issues, minor inconveniences. Fix in next sprint.
+
+On-Call Rotation:
+Rotates weekly. Schedule in PagerDuty (pagerduty.com — SSO login).
+On-call engineer receives alerts via PagerDuty mobile app.
+Acknowledge alert within 15 minutes. Escalate to engineering manager if unable to resolve within 30 minutes.
+
+Incident Slack Channel: #eng-incidents
+Post any production issue here immediately with: what is broken, who is affected, what you are doing about it.
+
+---
+
+TECH STACK REFERENCE
+
+Backend: Python 3.11, FastAPI, SQLAlchemy, Alembic (migrations)
+Frontend: React 18, TypeScript, Tailwind CSS, Vite
+Database: PostgreSQL 15 (RDS), Redis 7 (ElastiCache)
+Infrastructure: AWS (ECS Fargate, RDS, S3, CloudFront, SQS, Lambda)
+CI/CD: GitHub Actions → ECR → ECS
+Monitoring: Datadog (metrics, APM, logs), PagerDuty (alerting)
+Code Quality: Black (Python formatter), ESLint (JS), pre-commit hooks
+Testing: pytest (unit + integration), Playwright (E2E)
+Documentation: Confluence (internal), Swagger/OpenAPI (API docs auto-generated)
+Secret Management: AWS Secrets Manager (never store secrets in code or .env files committed to git)
+
+---
+
+NEW ENGINEER ONBOARDING — FIRST WEEK TASKS
+
+Day 1:
+- IT to provision: laptop, GitHub access, AWS access (read-only initially), Jira access, Slack
+- Read this SOP document
+- Set up local dev environment (follow README in main repo — github.com/nexatech/backend)
+- Join Slack channels: #engineering, #eng-standup, #eng-incidents, #deploys, #random
+
+Day 2-3:
+- Run the full test suite locally (should pass 100%)
+- Pick up a "good first issue" ticket from the Jira backlog (ask your manager to assign one)
+- Review 2 recent PRs to understand code style and review process
+
+Day 4-5:
+- Submit your first PR (even a small one — documentation improvement counts)
+- Attend sprint standup and sprint ceremonies
+- 1:1 with your engineering manager: discuss 30/60/90 day goals
