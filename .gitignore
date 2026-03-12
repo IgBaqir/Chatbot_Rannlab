@@ -10,4 +10,5 @@ build/
 .DS_Store
 venv/
 env/
-*.log" > .gitignore
+*.log" > .gitignorebackend/.env
+backend/.env.example
