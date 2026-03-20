@@ -2,7 +2,7 @@ import React from 'react';
 
 const MessageBubble = ({ message }) => {
   const isUser = message.role === 'user';
-  
+
   const getBadgeColor = (intent) => {
     switch (intent) {
       case 'SERVICES': return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
@@ -20,11 +20,32 @@ const MessageBubble = ({ message }) => {
     return intent?.charAt(0) + intent?.slice(1).toLowerCase();
   };
 
+  // Format the message content - convert markdown-like syntax to HTML
+  const formatContent = (content) => {
+    if (!content) return '';
+
+    let formatted = content;
+
+    // Bold text: **text** -> <strong>text</strong>
+    formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+    // Bullet points: - text or • text
+    formatted = formatted.replace(/^[\s]*[-•]\s+(.+)$/gm, '<li>$1</li>');
+    // Wrap consecutive <li> tags in <ul>
+    formatted = formatted.replace(/(<li>.*<\/li>\n?)+/g, '<ul class="list-disc list-inside my-2 space-y-1">$&</ul>');
+
+    // Line breaks
+    formatted = formatted.replace(/\n\n/g, '<br /><br />');
+    formatted = formatted.replace(/\n/g, '<br />');
+
+    return formatted;
+  };
+
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} group animate-in fade-in slide-in-from-bottom-2 duration-300`}>
       <div className={`max-w-[85%] rounded-2xl p-4 shadow-sm relative ${
-        isUser 
-          ? 'bg-[#1A56DB] text-white rounded-tr-none' 
+        isUser
+          ? 'bg-[#1A56DB] text-white rounded-tr-none'
           : 'bg-white text-gray-800 rounded-tl-none border border-gray-100'
       }`}>
         {!isUser && message.intent && (
@@ -32,9 +53,12 @@ const MessageBubble = ({ message }) => {
             {getLabel(message.intent)}
           </div>
         )}
-        
-        <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-        
+
+        <div
+          className="text-sm leading-relaxed"
+          dangerouslySetInnerHTML={{ __html: formatContent(message.content) }}
+        />
+
         {message.ticket_id && (
           <div className="mt-4 p-4 bg-orange-50 rounded-xl border border-orange-100 flex items-center space-x-3">
             <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
@@ -48,9 +72,9 @@ const MessageBubble = ({ message }) => {
         )}
 
         {message.cta && (
-          <a 
-            href={`https://${message.cta}`} 
-            target="_blank" 
+          <a
+            href={`https://${message.cta}`}
+            target="_blank"
             rel="noreferrer"
             className="mt-4 block w-full py-2.5 bg-purple-600 text-white text-center rounded-lg font-bold text-xs hover:bg-purple-700 transition-colors shadow-lg shadow-purple-200"
           >

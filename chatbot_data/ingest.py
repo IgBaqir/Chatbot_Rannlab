@@ -1,5 +1,5 @@
 """
-NexaTech Chatbot — RAG Data Ingestion Script
+RANNLAB Chatbot — RAG Data Ingestion Script
 =============================================
 This script ingests all domain knowledge base documents into a FAISS vector store.
 Run this once before starting the chatbot backend.
@@ -20,7 +20,8 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain.schema import Document
 
-load_dotenv()
+# Load .env from backend directory
+load_dotenv(dotenv_path=Path(__file__).parent.parent / "backend" / ".env")
 
 # ─── CONFIG ──────────────────────────────────────────────────────────────────
 
@@ -30,11 +31,15 @@ VECTOR_STORE_DIR = Path("./vector_stores")
 
 # Domain → folder mapping
 DOMAIN_FOLDERS = {
-    "services":        DATA_DIR / "services",
-    "services_ai":     DATA_DIR / "services_ai",
-    "career":          DATA_DIR / "career",
-    "customer_issues": DATA_DIR / "customer_issues",
-    "employee":        DATA_DIR / "employee",   # recursively includes all subdepts
+    "services":         DATA_DIR / "services",
+    "services_ai":      DATA_DIR / "services_ai",
+    "career":           DATA_DIR / "career",
+    "customer_issues":  DATA_DIR / "customer_issues",
+    "employee_hr":      DATA_DIR / "employee" / "hr",
+    "employee_bd":      DATA_DIR / "employee" / "bd",
+    "employee_engineering": DATA_DIR / "employee" / "engineering",
+    "employee_product": DATA_DIR / "employee_product",
+    "employee_finance": DATA_DIR / "employee_finance",
 }
 
 # Text chunking config — tune these for your content

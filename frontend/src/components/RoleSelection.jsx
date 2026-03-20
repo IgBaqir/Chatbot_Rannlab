@@ -12,7 +12,7 @@ const RoleCard = ({ icon, title, subtitle, color, onClick }) => (
   </div>
 );
 
-const RoleSelection = ({ onSelectRole }) => {
+const RoleSelection = ({ onSelectRole, onShowAdmin, onStartNewSession }) => {
   const roles = [
     {
       icon: '🛍️',
@@ -45,7 +45,25 @@ const RoleSelection = ({ onSelectRole }) => {
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[#F8FAFC] flex items-center justify-center p-4 animate-in fade-in duration-500">
+    <div className="min-h-screen w-full bg-[#F8FAFC] flex items-center justify-center p-4 animate-in fade-in duration-500 relative">
+      <div className="absolute top-6 right-6 flex gap-2">
+        {onStartNewSession && (
+          <button
+            onClick={onStartNewSession}
+            className="px-4 py-2 rounded-lg bg-[#1A56DB] hover:bg-blue-700 text-white text-sm font-bold"
+          >
+            🆕 Start new session
+          </button>
+        )}
+        {onShowAdmin && (
+          <button
+            onClick={onShowAdmin}
+            className="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-bold"
+          >
+            ⚙️ Admin Dashboard
+          </button>
+        )}
+      </div>
       <div className="max-w-4xl w-full">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-800 tracking-tight">Rannlab</h1>

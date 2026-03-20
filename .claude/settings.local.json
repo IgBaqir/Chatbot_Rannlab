@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo \"This is a test PDF content\" > /tmp/test_resume.pdf && curl -s -X POST http://localhost:8000/api/upload -F \"file=@/tmp/test_resume.pdf\" -F \"session_id=test-session\" | head -100)",
+      "Bash(curl -s -X POST http://localhost:8000/api/chat \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\n    \"message\": \"I want to apply for a machine learning engineer position. I have 3 years of experience in Python, TensorFlow, and PyTorch. I built a computer vision model for defect detection and worked on NLP projects using BERT.\",\n    \"session_id\": \"test-cv-123\"\n  }' | python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:8000/api/chat \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\n    \"message\": \"John Smith - Senior ML Engineer with 5 years experience in Python, TensorFlow, PyTorch. Built computer vision models for defect detection and worked on NLP projects using BERT and GPT. Masters in Computer Science from Stanford.\",\n    \"session_id\": \"test-cv-456\",\n    \"candidate_data\": {\"state\": \"AWAITING_CV\"}\n  }' | python3 -m json.tool)",
+      "Bash(source backend/venv/bin/activate && python chatbot_data/ingest.py 2>&1)",
+      "Bash(PYTHONPATH=/Users/mdhamid/Documents/Personal/baqir/Chatbot_RannlabTech /Users/mdhamid/Documents/Personal/baqir/Chatbot_RannlabTech/backend/venv/bin/uvicorn backend.main:app --host 0.0.0.0 --port 8001 --app-dir /Users/mdhamid/Documents/Personal/baqir/Chatbot_RannlabTech/backend --reload 2>&1)",
+      "Bash(/Users/mdhamid/Documents/Personal/baqir/Chatbot_RannlabTech/frontend/node_modules/.bin/vite 2>&1)",
+      "Bash(curl -s http://localhost:8001/)",
+      "Read(//Users/mdhamid/Documents/Personal/baqir/Chatbot_RannlabTech/backend/**)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -X POST http://localhost:8001/api/chat \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"message\": \"What AI services do you offer?\", \"session_id\": \"test-session-123\"}' 2>&1)"
+    ]
+  }
+}

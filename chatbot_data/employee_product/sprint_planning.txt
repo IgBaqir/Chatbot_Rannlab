@@ -1,0 +1,88 @@
+RANNLAB PRODUCT - SPRINT PLANNING GUIDE
+========================================
+
+SPRINT STRUCTURE
+----------------
+• Duration: 2 weeks (10 working days)
+• Planning: Day 1 (2-hour session)
+• Review: Day 10 (1-hour demo + retro)
+• Capacity: 80-100 story points per sprint
+
+SPRINT CEREMONIES
+-----------------
+1. Standup: Daily 9:00 AM (15 min max)
+   - What did you complete yesterday?
+   - What will you work on today?
+   - Any blockers?
+
+2. Backlog Refinement: Weekly (1 hour)
+   - Review upcoming tickets
+   - Estimate story points
+   - Clarify acceptance criteria
+
+3. Sprint Planning: Start of sprint (2 hours)
+   - Select tickets based on velocity
+   - Break down into technical tasks
+   - Assign to engineers
+
+4. Sprint Review: End of sprint (1 hour)
+   - Demo completed work
+   - Collect stakeholder feedback
+
+5. Retrospective: End of sprint (1 hour)
+   - What went well?
+   - What could be improved?
+   - Action items for next sprint
+
+OKR FRAMEWORK
+-------------
+Objectives are set quarterly. Each sprint contributes to OKRs.
+
+Sample Q1 OKRs:
+• Objective: Launch Enterprise RAG Search
+  - KR1: Achieve 95% retrieval accuracy (target)
+  - KR2: Support 100+ concurrent queries (target)
+  - KR3: < 500ms average response time (target)
+
+• Objective: Improve Developer Experience
+  - KR1: Reduce onboarding time to < 30 min (target)
+  - KR2: Achieve 4.5/5 dev satisfaction score (target)
+
+STORY POINTING
+--------------
+• 1 point: Simple bug fix, < 2 hours
+• 2 points: Small feature, < 4 hours
+• 3 points: Medium feature, < 1 day
+• 5 points: Complex feature, 2-3 days
+• 8 points: Large feature requiring research, 3-5 days
+• 13 points: Epic-level task, split further
+
+VELOCITY TRACKING
+-----------------
+Team velocity = Total story points completed per sprint
+
+Track last 3 sprints to predict capacity:
+- Sprint 4: 85 points
+- Sprint 5: 92 points
+- Sprint 6: 88 points
+→ Average: 88 points → Plan for ~85 points next sprint
+
+DEFINITION OF DONE
+------------------
+A ticket is "done" when:
+• Code is reviewed and approved
+• Unit tests pass (80%+ coverage)
+• Integration tests pass
+• Documentation updated
+• Deployed to staging environment
+• Product owner acceptance
+
+RELEASE CHECKLIST
+-----------------
+Before any release:
+• All P0 bugs resolved
+• Performance benchmarks met
+• Security scan passed
+• Documentation complete
+• Rollback plan documented
+• Stakeholder sign-off obtained

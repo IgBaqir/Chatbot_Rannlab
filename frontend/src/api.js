@@ -1,18 +1,19 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8001/api';
+const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
 });
 
-export const sendMessage = async (message, sessionId, domain, userToken = null) => {
+export const sendMessage = async (message, sessionId, domain, userToken = null, candidateData = null) => {
   try {
     const response = await api.post('/chat', {
       message,
       session_id: sessionId,
       domain,
       user_token: userToken,
+      candidate_data: candidateData,
     });
     return response.data;
   } catch (error) {
@@ -71,22 +72,59 @@ export const getTicket = async (ticketId) => {
   }
 };
 
-export const getAllTickets = async () => {
+export const adminLogin = async (email, password) => {
+  const response = await api.post('/admin/login', { email, password });
+  return response.data;
+};
+
+const adminHeaders = (adminToken) => adminToken ? { Authorization: `Bearer ${adminToken}` } : {};
+
+export const getAllTickets = async (adminToken) => {
   try {
-    const response = await api.get('/admin/tickets');
+    const response = await api.get('/admin/tickets', { headers: adminHeaders(adminToken) });
     return response.data;
   } catch (error) {
     console.error('Failed to fetch tickets:', error);
-    return [];
+    throw error;
   }
 };
 
-export const getAllCandidates = async () => {
+export const updateTicket = async (ticketId, updates, adminToken) => {
   try {
-    const response = await api.get('/admin/candidates');
+    const response = await api.patch(`/admin/tickets/${ticketId}`, updates, { headers: adminHeaders(adminToken) });
+    return response.data;
+  } catch (error) {
+    console.error('Failed to update ticket:', error);
+    throw error;
+  }
+};
+
+export const getAllCandidates = async (adminToken) => {
+  try {
+    const response = await api.get('/admin/candidates', { headers: adminHeaders(adminToken) });
     return response.data;
   } catch (error) {
     console.error('Failed to fetch candidates:', error);
-    return [];
+    throw error;
+  }
+};
+
+export const getAllSessions = async (adminToken) => {
+  try {
+    const response = await api.get('/admin/sessions', { headers: adminHeaders(adminToken) });
+    return response.data;
+  } catch (error) {
+    console.error('Failed to fetch sessions:', error);
+    throw error;
+  }
+};
+
+export const getAiInterest = async (adminToken) => {
+  try {
+    const response = await api.get('/admin/ai-interest', { headers: adminHeaders(adminToken) });
+    return response.data;
+  } catch (error) {
+    console.error('Failed to fetch AI interest:', error);
+    throw error;
   }
 };

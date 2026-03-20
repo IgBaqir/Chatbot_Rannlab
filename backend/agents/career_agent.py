@@ -3,6 +3,7 @@ from openai import OpenAI
 from backend.config import settings
 from backend.rag.retriever import retrieve_context
 from backend.utils.escalation import escalate_to_webhook
+from backend.utils.pii_sanitizer import sanitize_user_message
 
 CAREER_SYSTEM_PROMPT = """
 You are Rannlab's Recruitment AI Assistant.
@@ -96,27 +97,97 @@ def get_department_for_role(role: str) -> str:
     return "General"
 
 
-async def score_single_answer(answer: str, question: str) -> int:
-    """Score a single interview answer using GPT-4o-mini."""
+async def score_single_answer(answer: str, question: str) -> dict:
+    """
+    Score a single interview answer using GPT-4o-mini with weighted rubric per PRD:
+    - Technical Knowledge: 40%
+    - Communication Clarity: 20%
+    - Problem-Solving: 25%
+    - Cultural Fit Signals: 15%
+    Returns dict with individual scores and final weighted score.
+    """
     prompt = f"""You are an expert technical interviewer at Rannlab Technologies.
-Score the following interview answer out of 100 based on:
-- Relevance to the question (30%)
-- Depth and accuracy (40%)
-- Communication clarity (30%)
+
+Score the following interview answer in FOUR categories (0-100 each):
+
+1. Technical Knowledge: Depth, accuracy, and relevance of technical content
+2. Communication Clarity: How well-expressed and coherent the answer is
+3. Problem-Solving: Reasoning, logic, and approach demonstrated
+4. Cultural Fit: Alignment with company values (collaboration, growth mindset, etc.)
 
 Question: {question}
+
 Answer: {answer}
 
-Return ONLY a number between 0 and 100. No explanation."""
-    
+Return ONLY valid JSON in this exact format:
+{{
+  "technical": <score 0-100>,
+  "communication": <score 0-100>,
+  "problem_solving": <score 0-100>,
+  "cultural_fit": <score 0-100>
+}}"""
+
     response = client.chat.completions.create(
         model=settings.GPT4O_MINI_MODEL,
-        messages=[{"role": "user", "content": prompt}]
+        messages=[{"role": "user", "content": prompt}],
+        response_format={"type": "json_object"}
     )
+
     try:
-        return int(response.choices[0].message.content.strip())
-    except ValueError:
-        return 50  # safe fallback if GPT returns unexpected text
+        scores = json.loads(response.choices[0].message.content)
+
+        # Calculate weighted final score per PRD
+        final_score = round(
+            scores.get("technical", 0) * 0.40 +
+            scores.get("communication", 0) * 0.20 +
+            scores.get("problem_solving", 0) * 0.25 +
+            scores.get("cultural_fit", 0) * 0.15
+        )
+
+        return {
+            "technical": scores.get("technical", 0),
+            "communication": scores.get("communication", 0),
+            "problem_solving": scores.get("problem_solving", 0),
+            "cultural_fit": scores.get("cultural_fit", 0),
+            "final_score": final_score
+        }
+    except (json.JSONDecodeError, ValueError, KeyError) as e:
+        print(f"Error parsing score response: {e}")
+        return {
+            "technical": 50,
+            "communication": 50,
+            "problem_solving": 50,
+            "cultural_fit": 50,
+            "final_score": 50
+        }
+
+
+def classify_seniority(profile: dict, scores: list) -> str:
+    """
+    Classify candidate seniority level (Junior, Mid, Senior) based on
+    experience in profile and interview performance.
+    """
+    # Extract experience info
+    experience_text = " ".join(profile.get("experience", [])).lower()
+
+    # Count years of experience mentioned
+    import re
+    year_matches = re.findall(r'(\d+)\+?\s*years?', experience_text)
+    total_years = sum(int(m) for m in year_matches) if year_matches else 0
+
+    # Calculate average score
+    if scores:
+        avg_score = sum(s.get("final_score", 0) for s in scores) / len(scores)
+    else:
+        avg_score = 50
+
+    # Seniority logic
+    if total_years >= 7 or avg_score >= 85:
+        return "Senior"
+    elif total_years >= 3 or avg_score >= 70:
+        return "Mid-Level"
+    else:
+        return "Junior"
 
 
 async def handle_career_query(
@@ -133,55 +204,66 @@ async def handle_career_query(
     COMPLETED / REJECTED → terminal states
     """
 
+    # PII Sanitization (security requirement)
+    # Note: For CV parsing, we need to be careful not to sanitize the actual CV content
+    # Only sanitize conversational messages
+    sanitized_message = sanitize_user_message(message)
+
     # ── STAGE: CV RECEIVED, PARSE AND MATCH ──────────────────────────────────
     if candidate_data and candidate_data.get("state") == "AWAITING_CV":
 
-        parse_prompt = f"""You are an HR assistant. Extract structured information from 
-this candidate input: "{message}"
+        # Get job descriptions for context
+        jd_context = await retrieve_context(sanitized_message, "career", top_k=3)
+        jd_text = "\n".join([c["text"] for c in jd_context])
+
+        # Combine parsing and matching into ONE API call for speed
+        combined_prompt = f"""You are an HR assistant for Rannlab Technologies.
+
+TASK 1 - Extract from this CV/resume text:
+"{message[:3000]}"  (truncated if too long)
+
+TASK 2 - Match against these job descriptions:
+{jd_text[:1500]}
+
 Return ONLY valid JSON with this exact structure:
 {{
   "skills": ["skill1", "skill2"],
   "experience": ["role at company for X years"],
   "education": ["degree from university"],
-  "summary": "2-sentence professional summary"
-}}"""
-        parse_response = client.chat.completions.create(
-            model=settings.GPT4O_MODEL,
-            messages=[{"role": "user", "content": parse_prompt}],
-            response_format={"type": "json_object"}
-        )
-        profile = json.loads(parse_response.choices[0].message.content)
+  "summary": "2-sentence professional summary",
+  "matched_role": "Job title that best fits (e.g. Machine Learning Engineer, Backend Engineer, Business Development, etc.)"
+}}
 
-        # If profile is too empty to work with, ask again
-        if not profile.get("skills") and not profile.get("experience"):
+If you can't extract enough info, set matched_role to "UNKNOWN" and leave arrays empty."""
+        print("🔍 Calling OpenAI API for CV parsing and matching...")
+        combined_response = client.chat.completions.create(
+            model=settings.GPT4O_MINI_MODEL,  # Use faster model
+            messages=[{"role": "user", "content": combined_prompt}],
+            response_format={"type": "json_object"},
+            timeout=30.0  # 30 second timeout
+        )
+        result = json.loads(combined_response.choices[0].message.content)
+        print(f"✅ API response received: {result.get('matched_role', 'UNKNOWN')}")
+
+        profile = {
+            "skills": result.get("skills", []),
+            "experience": result.get("experience", []),
+            "education": result.get("education", []),
+            "summary": result.get("summary", "")
+        }
+        role = result.get("matched_role", "UNKNOWN")
+
+        # If no role matched or profile is empty, ask for more info
+        if role == "UNKNOWN" or (not profile.get("skills") and not profile.get("experience")):
             return {
                 "reply": (
-                    "I received your file but couldn't extract enough details "
-                    "from it. Could you paste a quick summary of your key skills "
-                    "and work experience here? That will help me match you to "
-                    "the right role at Rannlab."
+                    "I received your file but couldn't extract enough details. "
+                    "Could you paste a quick summary of your key skills and work experience? "
+                    "This will help me match you to the right role at Rannlab."
                 ),
                 "intent": "CAREER",
                 "state": "AWAITING_CV"
             }
-
-        # Match against JDs in the knowledge base
-        jd_context = await retrieve_context(message, "career", top_k=3)
-        jd_text = "\n".join([c["text"] for c in jd_context])
-
-        match_prompt = f"""Match this candidate profile:
-{json.dumps(profile, indent=2)}
-
-Against these job descriptions from Rannlab:
-{jd_text}
-
-Return ONLY the single most relevant job title (e.g. "Machine Learning Engineer").
-No explanation, just the title."""
-        match_response = client.chat.completions.create(
-            model=settings.GPT4O_MODEL,
-            messages=[{"role": "user", "content": match_prompt}]
-        )
-        role = match_response.choices[0].message.content.strip()
 
         return {
             "reply": (
@@ -264,11 +346,15 @@ No explanation, just the title."""
                 }
 
             # ── ALL 5 QUESTIONS ANSWERED — FINALIZE ──────────────────────────
-            final_score = round(sum(scores) / len(scores))
+            # Calculate weighted average from dict scores
+            final_score = round(sum(s.get("final_score", 0) for s in scores) / len(scores))
             department  = get_department_for_role(role)
             profile     = candidate_data.get("profile", {})
 
-            # Save to database
+            # Classify seniority level
+            seniority   = classify_seniority(profile, scores)
+
+            # Save to database with seniority
             db = SessionLocal()
             try:
                 new_candidate = Candidate(
@@ -278,11 +364,13 @@ No explanation, just the title."""
                         "questions": questions,
                         "answers":   answers,
                         "scores":    scores,
-                        "final_score": final_score
+                        "final_score": final_score,
+                        "seniority": seniority
                     },
                     score=final_score,
                     classified_role=role,
-                    classified_dept=department
+                    classified_dept=department,
+                    classified_seniority=seniority
                 )
                 db.add(new_candidate)
                 db.commit()
@@ -291,18 +379,25 @@ No explanation, just the title."""
 
             # PASS — escalate to HR
             if final_score >= 65:
+                # Build detailed breakdown report
+                score_breakdown = "\n".join([
+                    f"Q{i+1}: {questions[i][:60]}...\n"
+                    f"  Technical: {scores[i].get('technical', 0)}/100, "
+                    f"Communication: {scores[i].get('communication', 0)}/100, "
+                    f"Problem-Solving: {scores[i].get('problem_solving', 0)}/100, "
+                    f"Cultural Fit: {scores[i].get('cultural_fit', 0)}/100"
+                    for i in range(len(questions))
+                ])
+
                 report = (
                     f"=== RANNLAB CANDIDATE REPORT ===\n"
                     f"Role:        {role}\n"
                     f"Department:  {department}\n"
+                    f"Seniority:   {seniority}\n"
                     f"Final Score: {final_score}/100\n"
                     f"Session ID:  {session_id}\n\n"
                     f"--- Profile ---\n{json.dumps(profile, indent=2)}\n\n"
-                    f"--- Interview Q&A ---\n"
-                    + "\n".join([
-                        f"Q{i+1}: {questions[i]}\nA: {answers[i]}\nScore: {scores[i]}/100"
-                        for i in range(len(questions))
-                    ])
+                    f"--- Interview Breakdown ---\n{score_breakdown}"
                 )
                 await escalate_to_webhook(report, "HR_RECRUITMENT", "medium")
 
@@ -310,6 +405,8 @@ No explanation, just the title."""
                     "reply": (
                         f"🎉 Congratulations! You scored **{final_score}/100** — "
                         f"that's an excellent result!\n\n"
+                        f"Based on your background and interview performance, "
+                        f"we've classified you as a **{seniority}** level candidate.\n\n"
                         f"I've forwarded your full interview report to Rannlab's "
                         f"HR team for the **{role}** role in the **{department}** "
                         f"department. You can expect to hear from us within "
@@ -321,14 +418,16 @@ No explanation, just the title."""
                 }
 
             # FAIL — polite rejection with per-question feedback
-            weak_areas = [
-                questions[i]
-                for i, s in enumerate(scores)
-                if s < 60
-            ]
-            feedback = (
-                "\n".join([f"• {q}" for q in weak_areas])
-                if weak_areas
+            # Find weak areas based on category scores < 60
+            weak_categories = set()
+            for s in scores:
+                for cat, score in s.items():
+                    if cat != "final_score" and score < 60:
+                        weak_categories.add(cat.replace("_", " ").title())
+
+            weak_areas_msg = (
+                "\n".join([f"• {cat}" for cat in weak_categories])
+                if weak_categories
                 else "• Keep practicing general problem-solving and communication skills"
             )
 
@@ -338,7 +437,7 @@ No explanation, just the title."""
                     f"**{final_score}/100**.\n\n"
                     f"Unfortunately we won't be moving forward at this time, "
                     f"but here are areas to focus on for your next attempt:\n\n"
-                    f"{feedback}\n\n"
+                    f"{weak_areas_msg}\n\n"
                     f"We encourage you to apply again in 6 months. "
                     f"Best of luck on your journey! 💪"
                 ),
@@ -347,7 +446,7 @@ No explanation, just the title."""
             }
 
     # ── NO STATE — INITIAL INTENT DETECTION ──────────────────────────────────
-    context_chunks = await retrieve_context(message, "career", top_k=5)
+    context_chunks = await retrieve_context(sanitized_message, "career", top_k=5)
     context_text   = "\n".join([c["text"] for c in context_chunks])
 
     apply_check = client.chat.completions.create(
@@ -356,7 +455,7 @@ No explanation, just the title."""
             "role": "user",
             "content": (
                 f"Does this message indicate the person wants to apply for a job "
-                f"or join the company? Reply ONLY 'YES' or 'NO'.\n\nMessage: {message}"
+                f"or join the company? Reply ONLY 'YES' or 'NO'.\n\nMessage: {sanitized_message}"
             )
         }]
     )

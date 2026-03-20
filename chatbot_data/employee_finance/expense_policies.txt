@@ -1,0 +1,81 @@
+RANNLAB FINANCE - EXPENSE POLICIES
+====================================
+
+EXPENSE REIMBURSEMENT POLICY
+-----------------------------
+Employees can submit expenses for business-related costs incurred while performing work duties.
+
+REIMBURSABLE EXPENSES
+---------------------
+• Travel: Airfare, train, taxi, rideshare, rental cars, mileage
+• Lodging: Hotel, Airbnb (up to allowed per diem)
+• Meals: When traveling for business (not local office)
+• Client Entertainment: With prior approval (max $75/person)
+• Office Supplies: When working remotely (up to $50/month)
+• Equipment: Keyboard, mouse, monitor (with manager approval)
+• Software: Work-related subscriptions (with manager approval)
+
+NON-REIMBURSABLE
+----------------
+• Commuting to/from office (regular work days)
+• Housing costs
+• Personal meals (unless traveling)
+• Alcohol (unless client entertainment)
+• Late fees/penalties
+• Personal phone/data plans
+
+EXPENSE LIMITS
+--------------
+• Meals: $50/day (travel), $25/person (local meetings)
+• Hotel: $200/night (major cities), $150/night (other)
+• Flights: Economy only (unless business class approved)
+• Client entertainment: $75/person (VP approval required for >$150)
+
+SUBMISSION PROCESS
+------------------
+1. Keep all receipts (under $75 requires itemized receipt)
+2. Submit within 30 days of expense
+3. Use expense portal: finance.rannlab.com/expenses
+4. Attach digital copies of receipts
+5. Select appropriate expense category
+6. Provide business justification
+
+APPROVAL WORKFLOW
+-----------------
+• < $100: Auto-approved
+• $100 - $500: Manager approval
+• > $500: Manager + Finance approval
+• Client entertainment: Always requires VP approval
+
+REIMBURSEMENT TIMELINE
+----------------------
+• Submission deadline: 30 days after expense
+• Approval: 3-5 business days
+• Payment: Next Friday after approval (direct deposit)
+
+MILEAGE REIMBURSEMENT
+---------------------
+• Rate: $0.67 per mile (IRS standard rate)
+• Requires: Start/end location, business purpose
+• Tracking: Use company mileage app or log
+• Reporting: Monthly submission required
+
+PER DIEM RATES
+--------------
+• Tier 1 Cities (NYC, SF, Boston, DC): $75/day
+• Tier 2 Cities (Chicago, LA, Seattle, Miami): $65/day
+• Tier 3 Cities (All others): $55/day
+• Covers meals + incidentals (no receipts needed under per diem)
+
+INTERNATIONAL TRAVEL
+--------------------
+• Currency: Submit in USD (use exchange rate from date of expense)
+• Receipts: Always required regardless of amount
+• Additional allowance: $25/day international per diem
+• Travel insurance: Company-provided for all international trips
+
+QUESTIONS
+---------
+Contact finance@rannlab.com
+Expense portal: finance.rannlab.com/expenses
+Policy last updated: January 2026

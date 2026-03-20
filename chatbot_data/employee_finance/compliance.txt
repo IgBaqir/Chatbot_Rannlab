@@ -1,0 +1,122 @@
+RANNLAB FINANCE - COMPLIANCE GUIDELINES
+========================================
+
+FINANCIAL COMPLIANCE OVERVIEW
+-----------------------------
+All financial transactions must comply with:
+• Internal controls policy
+• GAAP accounting standards
+• IRS regulations
+• SEC requirements (for public reporting)
+
+EXPENSE COMPLIANCE
+------------------
+FRAUD PREVENTION:
+- Never submit personal expenses as business
+- Never split expenses to bypass approval limits
+- Never falsify receipts or business justifications
+- Violations result in termination and possible legal action
+
+RECEIPT REQUIREMENTS:
+- All expenses > $75 require itemized receipt
+- Electronic receipts accepted (original format, no screenshots)
+- Lost receipts require affidavit form (available from finance)
+
+BUSINESS JUSTIFICATION:
+- Must clearly explain business purpose
+- Client meetings: List attendee names and companies
+- Travel: Include destination and business reason
+
+APPROVAL AUTHORITY
+------------------
+Approval limits (per transaction):
+• Individual Contributor: $100
+• Manager: $1,000
+• Senior Manager: $5,000
+• Director: $10,000
+• VP: $25,000
+• CFO: $100,000
+• CEO: Unlimited
+
+DELEGATION: Approval authority cannot be delegated. If approver is unavailable, escalate to next level.
+
+CODE OF CONDUCT
+---------------
+GIFTS & GRATUITIES:
+- To clients: Max $75/year per person (must be business-related)
+- From vendors: Must be disclosed; cannot influence decisions
+- Cash gifts: Never accepted under any circumstances
+
+CONFLICTS OF INTEREST:
+- Disclose any financial interest in vendors/partners
+- Recuse from decisions involving related parties
+- Report conflicts to compliance@rannlab.com
+
+ANTI-BRIBERY:
+- No facilitation payments to foreign officials
+- No gifts to government officials
+- Report any bribery requests immediately
+
+ACCOUNTING STANDARDS
+---------------------
+REVENUE RECOGNITION:
+- Recognize when performance obligation satisfied
+- For subscriptions: ratable over contract term
+- For one-time fees: when service delivered
+- For professional services: as hours are billed
+
+EXPENSE RECOGNITION:
+- Match expenses to related revenue
+- Capitalize software > $50k (3-year depreciation)
+- Prepaid expenses: amortize over benefit period
+
+AUDIT REQUIREMENTS
+------------------
+INTERNAL AUDITS:
+- Quarterly random expense audits
+- Annual department budget reviews
+- Continuous controls monitoring (CCM) for high-risk transactions
+
+EXTERNAL AUDITS:
+- Annual financial statement audit
+- SOC 2 Type II audit (security/privacy)
+- 401(k) audit (employee benefit plan)
+
+DOCUMENT RETENTION:
+- Financial records: 7 years
+- Tax documents: 7 years
+- Employee records: 7 years after termination
+- Audit workpapers: 7 years
+
+REPORTING VIOLATIONS
+--------------------
+ANONYMOUS REPORTING:
+- Hotline: 1-800-RANNLAB-ETHICS
+- Online: ethics.rannlab.com
+- Email: compliance@rannlab.com
+
+PROTECTIONS:
+- Whistleblower protection under federal law
+- No retaliation for good-faith reports
+- Confidential handling of all reports
+
+TRAINING REQUIREMENTS
+----------------------
+MANDATORY TRAINING:
+- Expense policy: All employees (annual)
+- Anti-bribery: Sales + Business Development (annual)
+- Fraud prevention: Finance team (annual)
+- Code of conduct: All employees (annual)
+
+CERTIFICATIONS:
+- CFO + Finance leadership: SOX compliance training
+- Expense approvers: Approval authority training
+
+IMPORTANT NOTICES
+-----------------
+This document is a summary. Full policies available at:
+• finance.rannlab.com/policies
+• Internal wiki: Finance Department
+• HR portal: Compliance Resources
+
+Questions? Contact compliance@rannlab.com

@@ -27,10 +27,12 @@ const domainConfig = {
   },
 };
 
-const ChatWindow = ({ sessionId, userToken, domain, onBack }) => {
+const ChatWindow = ({ sessionId, userToken, domain, onBack, onStartNewSession }) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [domainState, setDomainState] = useState(null);  // Generic state for all domains
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -61,11 +63,17 @@ const ChatWindow = ({ sessionId, userToken, domain, onBack }) => {
     setIsLoading(true);
 
     try {
-      const response = await sendMessage(userMsg, sessionId, domain, userToken);
+      const response = await sendMessage(userMsg, sessionId, domain, userToken, domainState);
       const { reply, ...rest } = response;
-      setMessages(prev => [...prev, { 
-        role: 'assistant', 
-        content: reply, 
+
+      // Update domainState with full candidate/flow state (career needs role, profile, questions, etc.)
+      if (rest.state !== undefined) {
+        setDomainState(rest);
+      }
+
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: reply,
         ...rest
       }]);
     } catch (error) {
@@ -81,7 +89,7 @@ const ChatWindow = ({ sessionId, userToken, domain, onBack }) => {
     <div className="w-full h-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-100">
       <header className="bg-[#1A56DB] text-white p-4 flex justify-between items-center shadow-md z-10">
         <div className="flex items-center space-x-3">
-          <button onClick={onBack} className="text-white hover:bg-white/10 p-2 rounded-full transition-all">
+          <button onClick={onBack} className="text-white hover:bg-white/10 p-2 rounded-full transition-all" title="Back">
             &larr;
           </button>
           <div className="text-2xl">{config.icon}</div>
@@ -89,33 +97,53 @@ const ChatWindow = ({ sessionId, userToken, domain, onBack }) => {
             <h1 className="text-lg font-bold tracking-tight">{config.title}</h1>
           </div>
         </div>
+        {onStartNewSession && (
+          <button
+            onClick={onStartNewSession}
+            className="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-sm font-bold"
+            title="Start a new session"
+          >
+            🆕 New session
+          </button>
+        )}
       </header>
       <div className="flex-1 flex flex-col overflow-hidden bg-[#F8FAFC]">
         <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
           {messages.map((msg, idx) => (
             <MessageBubble key={idx} message={msg} />
           ))}
-          {isLoading && <TypingIndicator />}
+          {(isLoading || isUploading) && <TypingIndicator />}
           <div ref={scrollRef} />
         </div>
 
         <div className="p-4 bg-white border-t border-gray-100 shadow-lg">
           {domain === 'career' && (
             <div className="mb-4">
-              <FileUpload onUpload={async (file) => {
-                setIsLoading(true);
+              <FileUpload isUploading={isUploading} onUpload={async (file) => {
+                const fileName = file.name;
+                setIsUploading(true);
                 try {
                   const response = await uploadFile(file, sessionId);
-                  setMessages(prev => [...prev, { role: 'user', content: `Uploaded CV: ${file.name}` }]);
-                  setMessages(prev => [...prev, { 
-                    role: 'assistant', 
-                    content: response.reply, 
-                    intent: response.intent 
+                  setMessages(prev => [...prev, { role: 'user', content: `📄 Uploaded: ${fileName}` }]);
+
+                  // Update domainState with full candidate data (state, role, profile, questions, etc.)
+                  const { reply: _r, ...statePayload } = response;
+                  if (response.state !== undefined) {
+                    setDomainState(statePayload);
+                  }
+
+                  setMessages(prev => [...prev, {
+                    role: 'assistant',
+                    content: response.reply,
+                    intent: response.intent,
+                    state: response.state
                   }]);
                 } catch (error) {
-                  setMessages(prev => [...prev, { role: 'assistant', content: "Failed to upload and parse PDF. Please try pasting your summary.", intent: 'ERROR' }]);
+                  console.error('Upload error:', error);
+                  const errorMsg = error.response?.data?.detail || "Failed to upload and parse PDF. Please try pasting your qualifications directly in the chat.";
+                  setMessages(prev => [...prev, { role: 'assistant', content: errorMsg, intent: 'ERROR' }]);
                 } finally {
-                  setIsLoading(false);
+                  setIsUploading(false);
                 }
               }} />
             </div>

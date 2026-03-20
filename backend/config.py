@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     ESCALATION_WEBHOOK_URL: str = os.getenv("ESCALATION_WEBHOOK_URL", "https://hooks.slack.com/your-webhook")
+
+    # Admin dashboard credentials (set in .env)
+    ADMIN_EMAIL: str = os.getenv("ADMIN_EMAIL", "admin@rannlab.com")
+    ADMIN_PASSWORD: str = os.getenv("ADMIN_PASSWORD", "admin123")  # Plain password for dev
+    ADMIN_PASSWORD_HASH: str = os.getenv("ADMIN_PASSWORD_HASH", "")  # Bcrypt hash for production (takes precedence)
     
     VECTOR_STORE_PATH: str = "vector_stores"
     DATA_PATH: str = "chatbot_data"

@@ -42,8 +42,12 @@ A production-ready chatbot system built with FastAPI, React, and LangChain.
    ```
 6. Start the FastAPI server:
    ```bash
-   uvicorn main:app --reload
-   ```
+      cd /Users/baqir/Downloads/Chatbot_RannlabTech/backend
+      source venv/bin/activate
+      export PYTHONPATH=$PYTHONPATH:$(pwd)/..
+      export KMP_DUPLICATE_LIB_OK=TRUE
+      uvicorn main:app --reload --port 8000
+```
 
 ### 3. Frontend Setup
 1. Navigate to the `frontend` folder:

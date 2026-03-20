@@ -1,0 +1,102 @@
+RANNLAB FINANCE - FREQUENTLY ASKED QUESTIONS
+================================================
+
+INVOICING & PAYMENTS
+---------------------
+Q: How do I submit an invoice for payment?
+A: Send invoices to accounts.payable@rannlab.com with:
+   - Invoice PDF
+   - PO number (if applicable)
+   - Banking details (for ACH)
+   - Payment terms: Net 30
+
+Q: When are payments processed?
+A: Payments are processed every Friday. Invoices received by
+   Wednesday 5 PM will be paid that Friday.
+
+Q: How do I check payment status?
+A: Email accounts.payable@rannlab.com with invoice number.
+
+BUDGET REQUESTS
+---------------
+Q: How do I request budget for a project?
+A: Complete the budget request form at:
+   finance.rannlab.com/budget-request
+   Include:
+   - Project description
+   - Cost breakdown
+   - Expected ROI
+   - Timeline
+
+Q: What's the approval threshold for budget requests?
+A: < $5,000: Manager approval
+   $5,000 - $25,000: VP approval
+   > $25,000: CFO approval
+
+Q: How long does budget approval take?
+A: Typically 3-5 business days. Large requests may take up to 2 weeks.
+
+EMPLOYEE EXPENSES
+-----------------
+Q: Can I get an advance for travel expenses?
+A: Yes, for travel > $1,000. Request 2 weeks before trip via finance portal.
+
+Q: What if I lose a receipt?
+A: For expenses < $75, a credit card statement is acceptable.
+   For > $75, you'll need a vendor re-issue or similar documentation.
+
+Q: Are moving expenses reimbursed?
+A: Only for new hires relocating > 50 miles. Up to $5,000 available.
+
+CREDIT CARDS
+-----------
+Q: How do I get a company credit card?
+A: Request through your manager. Eligible after 90 days of employment.
+   Cards issued for frequent travelers and client-facing roles.
+
+Q: What are my credit card limits?
+A: Default $2,500/month. Higher limits available with justification.
+
+REPORTING
+--------
+Q: Where can I find my team's budget status?
+A: Visit finance.rannlab.com/dashboard (requires login)
+
+Q: How do I access financial reports?
+A: Department heads can access reports via the finance dashboard.
+   Request access from finance@rannlab.com.
+
+SOFTWARE & SUBSCRIPTIONS
+------------------------
+Q: How do I get a software subscription approved?
+A: Request via IT procurement form. Must include:
+   - Business justification
+   - Alternative tools considered
+   - Total cost (including annual increases)
+   - Data security compliance
+
+Q: Can I expense software personally?
+A: Only if pre-approved. Reimbursement not guaranteed without approval.
+
+TAX DOCUMENTS
+-------------
+Q: Where do I find my tax documents (W-2, 1099)?
+A: Available in HR portal by January 31st each year.
+
+Q: How do I update my tax withholding?
+A: Update in HR portal under "Tax Information"
+
+COMPLIANCE & AUDITS
+------------------
+Q: What records do I need to keep?
+A: Keep all receipts and documentation for 7 years per company policy.
+
+Q: How do I report a finance policy violation?
+A: Submit anonymously via: ethics.rannlab.com
+
+CONTACTS
+--------
+• Accounts Payable: accounts.payable@rannlab.com
+• Accounts Receivable: accounts.receivable@rannlab.com
+• Payroll: payroll@rannlab.com
+• General Finance: finance@rannlab.com

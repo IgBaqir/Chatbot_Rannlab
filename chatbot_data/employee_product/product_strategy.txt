@@ -1,0 +1,76 @@
+RANNLAB PRODUCT STRATEGY 2026
+==============================
+
+MISSION STATEMENT
+-----------------
+Empower enterprises with AI-driven automation that reduces manual work by 60% while improving accuracy and customer satisfaction.
+
+TARGET MARKET
+-------------
+Primary: Mid-market enterprises (500-5000 employees)
+Geography: North America (initial), expanding to EMEA/APAC
+Verticals: Healthcare, Finance, Legal, Retail
+
+VALUE PROPOSITION
+------------------
+For enterprise CTOs, Rannlab provides:
+• No-code AI agent builder - Deploy in days, not months
+• Enterprise-grade security - SOC2, HIPAA compliant
+• Observable AI - Full audit trails and explainability
+• ROI-focused - Average 3x productivity improvement
+
+COMPETITIVE POSITIONING
+------------------------
+Vs. Custom Development: 10x faster to deploy, maintained platform
+Vs. Enterprise AI Platforms: More intuitive, smaller learning curve
+Vs. Point Solutions: Unified platform vs. fragmented tools
+
+PRICING STRATEGY
+-----------------
+Tier 1 - Starter: $5k/month (up to 100 agents, 100k queries)
+Tier 2 - Business: $15k/month (up to 500 agents, 500k queries)
+Tier 3 - Enterprise: Custom (unlimited, dedicated support)
+
+GO-TO-MARKET MOTION
+------------------
+Channel 1: Direct Sales (60% of revenue)
+- Target CTO/CIO at Fortune 2000
+- 3-month sales cycle
+- Land with use case, expand across departments
+
+Channel 2: Partnerships (30% of revenue)
+- System integrators (Deloitte, Accenture)
+- Cloud marketplaces (AWS, Azure, GCP)
+- ISV partnerships (Salesforce, ServiceNow)
+
+Channel 3: Product-Led Growth (10% of revenue)
+- Free tier for developers
+- Self-service onboarding
+- Community-driven growth
+
+PRODUCT PRINCIPLES
+------------------
+1. Customer-In - Built from user feedback loops
+2. Simple Over Complex - 80% of value with 20% complexity
+3. Ship Fast - Weekly releases, experiment often
+4. Quality First - Broken features are worse than no features
+5. Data-Informed - Decisions backed by metrics
+
+KEY METRICS
+-----------
+North Star: Monthly Active Agents (MAA)
+• Leading: MAA growth, activation rate, expansion revenue
+• Lagging: churn rate, NRR, net revenue retention
+
+FY 2026 Targets:
+• 500 enterprise customers
+• 50,000 deployed agents
+• 90%+ NRR (net revenue retention)
+• 4.5/5 CSAT score
+
+PRODUCT DIFFERENTIATION
+------------------------
+1. Multi-Modal RAG - Text, image, audio, video understanding
+2. Agent Orchestration - Multi-agent workflows with handoffs
+3. Human-in-the-Loop - Seamless escalation to human agents
+4. Enterprise Controls - RBAC, audit logs, compliance reporting

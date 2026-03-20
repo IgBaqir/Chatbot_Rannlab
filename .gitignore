@@ -1,14 +1,30 @@
-echo ".env
+# Environment variables
+.env
+backend/.env
+backend/.env.example
+
+# Python
 __pycache__/
 *.pyc
 *.pyo
-node_modules/
-vector_stores/
 *.egg-info/
 dist/
 build/
-.DS_Store
 venv/
 env/
-*.log" > .gitignorebackend/.env
-backend/.env.example
+*.log
+
+# Node
+node_modules/
+
+# Project specific
+vector_stores/
+uploads/
+
+# OS
+.DS_Store
+test.db
+vector_stores/
+venv/
+node_modules/
+__pycache__/

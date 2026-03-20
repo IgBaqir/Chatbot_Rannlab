@@ -1,6 +1,7 @@
 import json
 from openai import OpenAI
 from backend.config import settings
+from backend.utils.pii_sanitizer import sanitize_user_message
 
 INTENT_CLASSIFIER_PROMPT = """
 Classify the user message into exactly one intent from: 
@@ -27,12 +28,15 @@ async def classify_intent(message: str) -> dict:
     """
     Classifies the user message into one of the 5 intents using GPT-4o-mini.
     """
+    # PII Sanitization (security requirement)
+    sanitized_message = sanitize_user_message(message)
+
     try:
         response = client.chat.completions.create(
             model=settings.GPT4O_MINI_MODEL,
             messages=[
                 {"role": "system", "content": INTENT_CLASSIFIER_PROMPT},
-                {"role": "user", "content": message}
+                {"role": "user", "content": sanitized_message}
             ],
             response_format={"type": "json_object"}
         )
